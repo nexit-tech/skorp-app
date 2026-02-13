@@ -1,16 +1,34 @@
-import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Permanent_Marker, Fira_Code } from "next/font/google";
 import "./globals.css";
 
-const openSans = Open_Sans({
+const permanentMarker = Permanent_Marker({
+  weight: "400",
   subsets: ["latin"],
+  variable: "--font-display",
   display: "swap",
-  variable: "--font-open-sans",
+});
+
+const firaCode = Fira_Code({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Webhook App",
-  description: "Mobile-first webhook integration",
+  title: "Skorpion Gamer | Partners Access",
+  description: "Sistema de validação e acesso exclusivo para parceiros.",
+  icons: {
+    icon: "/skorp.png",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  themeColor: "#0f0f0f",
 };
 
 export default function RootLayout({
@@ -20,7 +38,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={openSans.className}>{children}</body>
+      <body className={`${permanentMarker.variable} ${firaCode.variable}`}>
+        {children}
+      </body>
     </html>
   );
 }

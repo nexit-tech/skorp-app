@@ -2,40 +2,76 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 24px;
-  border: none;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  position: relative;
   width: 100%;
   min-height: 56px;
-  position: relative;
+  padding: 16px 32px;
+  border: none;
+  border-radius: var(--radius-button);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 1;
 }
 
 .primary {
-  background-color: var(--color-primary);
-  color: var(--color-white);
+  background-color: var(--color-accent);
+  color: var(--color-black);
+  box-shadow: 0 0 15px rgba(242, 206, 22, 0.5);
+  animation: neon-pulse 2s infinite ease-in-out;
 }
 
 .primary:hover:not(:disabled) {
-  background-color: var(--color-primary-dark);
+  background-color: #ffd700;
+  box-shadow: 0 0 30px rgba(242, 206, 22, 0.8);
+  transform: translateY(-2px) scale(1.02);
+  animation: none; /* Pausa a animação de pulso para focar no hover state */
+}
+
+.primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(242, 206, 22, 0.4);
+}
+
+.primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  transition: 0.5s;
+  z-index: -1;
+  animation: shimmer 3s infinite; /* Brilho passando periodicamente */
 }
 
 .button:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
+  filter: grayscale(100%);
+  transform: none;
+  box-shadow: none;
+  animation: none;
 }
 
 .spinner {
   width: 20px;
   height: 20px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
+  border: 3px solid rgba(26, 26, 26, 0.2);
   border-radius: 50%;
-  border-top-color: var(--color-white);
-  animation: spin 1s ease-in-out infinite;
+  border-top-color: var(--color-black);
+  animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
@@ -44,9 +80,33 @@
   }
 }
 
+@keyframes neon-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(242, 206, 22, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(242, 206, 22, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(242, 206, 22, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  20% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
 @media (min-width: 768px) {
   .button {
     width: auto;
-    min-width: 200px;
+    min-width: 240px;
   }
 }

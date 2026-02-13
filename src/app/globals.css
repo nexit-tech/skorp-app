@@ -1,27 +1,46 @@
 :root {
-  --color-primary: #d32f2f;
-  --color-primary-dark: #b71c1c;
-  --color-white: #ffffff;
-  --color-background: #f5f5f5;
+  --color-primary: #F20544;
+  --color-primary-dark: #8C0327;
+  --color-accent: #F2CE16;
+  --color-secondary: #F27405;
+  --color-white: #FFFFFF;
+  --color-black: #1A1A1A;
+  --color-background: #0f0f0f;
+  
   --spacing-unit: 8px;
+  --radius-card: 32px;
+  --radius-button: 20px;
 }
 
 * {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
 body {
   max-width: 100vw;
+  min-height: 100vh;
   overflow-x: hidden;
-  font-family: inherit;
+  font-family: var(--font-body), "Courier New", Courier, monospace;
   background-color: var(--color-background);
-  color: #333;
+  background-image: radial-gradient(circle at 50% -20%, var(--color-primary-dark) 0%, #4a0215 30%, var(--color-background) 85%);
+  background-attachment: fixed;
+  color: var(--color-white);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), "Comic Sans MS", cursive, sans-serif;
+  font-weight: 400; 
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+input, button, textarea, select {
+  font-family: inherit;
 }
